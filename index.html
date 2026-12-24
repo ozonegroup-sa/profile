@@ -47,10 +47,14 @@ h2{font-size:clamp(24px,4.5vw,34px);margin:0 0 6px;font-weight:900}
 footer{padding:24px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vids,.contact{grid-template-columns:minmax(0,1fr)}.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#survey iframe{width:100%;border:0;min-height:1400px;display:block;border-radius:18px;background:var(--bg2)}
+.cta{font:700 15px Tajawal,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;background:var(--green);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center}
+header .w>div{display:flex;gap:8px;align-items:center}
+@media(max-width:480px){.cta{padding:0 12px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><div class="w"><img src="logo.png" alt="OZONE GROUP"><div class="lang"><button id="l-ar" aria-pressed="true">عربي</button><button id="l-en" aria-pressed="false">English</button></div></div></header>
+<header><div class="w"><img src="logo.png" alt="OZONE GROUP"><div><a class="cta" href="#survey" data-t="cta">اطلب معاينة مجانية</a><div class="lang"><button id="l-ar" aria-pressed="true">عربي</button><button id="l-en" aria-pressed="false">English</button></div></div></div></header>
 <main class="w">
 <div class="hero">
 <h1 data-t="h1">إدارة مرافق وصيانة وتشغيل — شريك واحد لكل منشأة</h1>
@@ -65,13 +69,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <div class="pages" id="pages"></div>
 <div class="nav"><button id="prev" data-t="prev">السابق</button><button id="next" data-t="next">التالي</button></div></section>
 <section><h2 data-t="ch">نخبة من عملائنا</h2><p class="sub" data-t="cs">أكثر من 500 عميل يثقون بنا</p><div class="logos" id="logos"></div></section>
+<section id="survey"><h2 data-t="sh">اطلب معاينة مجانية وعرض سعر</h2><p class="sub" data-t="ss">عبّئ بيانات منشأتك هنا، ويرتّب فريقنا المعاينة ويرسل لك العرض.</p>
+<iframe id="sf" src="/request/?embed=1" title="طلب خدمة ومعاينة" loading="lazy"></iframe></section>
 <section><h2 data-t="kh">تواصل معنا</h2>
 <div class="contact"><a href="tel:+966565566622"><b>056 556 6622</b><span data-t="call">اتصال وواتساب</span></a><a href="mailto:info@ozonegroup.com.sa"><b>info@ozonegroup.com.sa</b><span data-t="mail">البريد الإلكتروني</span></a></div></section>
 </main>
 <footer data-t="foot">أوزون جروب · إدارة مرافق وصيانة وتشغيل</footer>
 <script>
 {
-const T={en:{h1:"Facility management, maintenance & operations — one partner for every facility",lead:"A Saudi facility management, operations and maintenance company since 2018, with professional teams across 15 administrative regions.",vh:"Profile video",vs:"Meet OZONE in a minute",ph:"Company profile",ps:"Swipe to browse the pages",prev:"Previous",next:"Next",ch:"Selected clients",cs:"500+ clients trust us",kh:"Contact us",call:"Call & WhatsApp",mail:"Email",foot:"OZONE GROUP · Facility Management, Maintenance & Operations"}};
+const T={en:{h1:"Facility management, maintenance & operations — one partner for every facility",lead:"A Saudi facility management, operations and maintenance company since 2018, with professional teams across 15 administrative regions.",vh:"Profile video",vs:"Meet OZONE in a minute",ph:"Company profile",ps:"Swipe to browse the pages",prev:"Previous",next:"Next",ch:"Selected clients",cs:"500+ clients trust us",kh:"Contact us",cta:"Free site survey",sh:"Request a free site survey & quote",ss:"Fill in your facility details here and our team will arrange the survey and send your quote.",call:"Call & WhatsApp",mail:"Email",foot:"OZONE GROUP · Facility Management, Maintenance & Operations"}};
 const S={ar:[["+500","عميل"],["+25,000","موقع خدمناه"],["2018","منذ"],["15","منطقة إدارية"]],en:[["500+","Clients"],["25,000+","Sites served"],["2018","Since"],["15","Regions"]]};
 const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);
 const $=i=>document.getElementById(i);
@@ -83,6 +89,7 @@ $('l-ar').onclick=()=>lang('ar');$('l-en').onclick=()=>lang('en');$('t-ar').oncl
 const step=d=>{const p=$('pages');p.scrollBy({left:d*p.firstElementChild.offsetWidth*(document.dir=='rtl'?-1:1),behavior:'smooth'})};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(document.dir=='rtl'?-1:1);if(e.key=='ArrowLeft')step(document.dir=='rtl'?1:-1)});
+addEventListener('message',e=>{const d=e.data||{};if(d.ozH)$('sf').style.height=d.ozH+'px';if(d.ozTop)$('survey').scrollIntoView({behavior:'smooth'})});
 lang(new URLSearchParams(location.search).get('lang')=='en'||location.hash=='#en'?'en':'ar');
 }
 </script>
