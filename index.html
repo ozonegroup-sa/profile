@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوزون جروب — بروشور الشركة</title>
+<meta name="claude:search" content="بروشور رقمي لشركة أوزون جروب لإدارة المرافق والصيانة والتشغيل، يفتح من كود QR على ظهر بطاقة الموظف. فيه الفيديو السينمائي، وفيديو البروفايل بالعربي والإنجليزي، وصفحات البروفايل، وشعارات نخبة من العملاء، وطرق التواصل. تصميم كحلي داكن بلمسات زرقاء وخضراء، عربي وإنجليزي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06142b;--bg2:#0b1f3f;--ink:#f3f6fb;--mute:#9fb3cc;--blue:#2f8fd8;--green:#7cc243}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Geeza Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1100px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(6,20,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+header img{height:40px}
+.lang{display:flex;gap:6px}
+.lang button{font:700 15px Tajawal,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff30;background:none;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.hero{padding:28px 0 8px}
+h1{font-size:clamp(30px,6vw,50px);line-height:1.1;margin:0 0 10px;font-weight:900}
+.lead{color:var(--mute);font-size:18px;margin:0 0 20px;max-width:60ch}
+video{width:100%;display:block;border-radius:18px;background:#000;aspect-ratio:16/9}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.stats div{background:var(--bg2);border-radius:14px;padding:14px 10px;text-align:center}
+.stats b{display:block;font-size:clamp(24px,5vw,36px);color:var(--green);font-weight:900;line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+section{padding:26px 0;border-top:1px solid #ffffff12}
+h2{font-size:clamp(24px,4.5vw,34px);margin:0 0 6px;font-weight:900}
+.sub{color:var(--mute);margin:0 0 16px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vids p{margin:8px 2px 0;font-weight:700}
+.pages{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.pages img{flex:none;width:min(82vw,520px);border-radius:12px;scroll-snap-align:center;box-shadow:0 6px 24px #0008}
+.nav{display:flex;gap:8px;margin-top:8px}
+.nav button,.tabs button{font:700 15px Tajawal,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--bg2);color:var(--ink);cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--blue)}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.logos img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact a{display:block;background:var(--bg2);border-radius:16px;padding:18px;text-decoration:none}
+.contact b{display:block;font-size:22px;direction:ltr;text-align:start;color:var(--green)}
+.contact span{color:var(--mute);font-size:14px}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vids,.contact{grid-template-columns:minmax(0,1fr)}.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="logo.png" alt="OZONE GROUP"><div class="lang"><button id="l-ar" aria-pressed="true">عربي</button><button id="l-en" aria-pressed="false">English</button></div></div></header>
+<main class="w">
+<div class="hero">
+<h1 data-t="h1">إدارة مرافق وصيانة وتشغيل — شريك واحد لكل منشأة</h1>
+<p class="lead" data-t="lead">شركة سعودية لإدارة المرافق والتشغيل والصيانة منذ 2018، بفرق محترفة في 15 منطقة إدارية.</p>
+<video src="cinematic_web.mp4" poster="ar/p01.jpg" controls playsinline preload="metadata"></video>
+<div class="stats" id="stats"></div>
+</div>
+<section><h2 data-t="vh">فيديو البروفايل</h2><p class="sub" data-t="vs">تعرّف على أوزون في دقيقة</p>
+<div class="vids"><div><video src="profile_ar.mp4" controls playsinline preload="metadata"></video><p>عربي</p></div><div><video src="profile_en.mp4" controls playsinline preload="metadata"></video><p>English</p></div></div></section>
+<section><h2 data-t="ph">بروفايل الشركة</h2><p class="sub" data-t="ps">اسحب لتصفّح الصفحات</p>
+<div class="tabs"><button id="t-ar" aria-pressed="true">عربي</button><button id="t-en" aria-pressed="false">English</button></div>
+<div class="pages" id="pages"></div>
+<div class="nav"><button id="prev" data-t="prev">السابق</button><button id="next" data-t="next">التالي</button></div></section>
+<section><h2 data-t="ch">نخبة من عملائنا</h2><p class="sub" data-t="cs">أكثر من 500 عميل يثقون بنا</p><div class="logos" id="logos"></div></section>
+<section><h2 data-t="kh">تواصل معنا</h2>
+<div class="contact"><a href="tel:+966565566622"><b>056 556 6622</b><span data-t="call">اتصال وواتساب</span></a><a href="mailto:info@ozonegroup.com.sa"><b>info@ozonegroup.com.sa</b><span data-t="mail">البريد الإلكتروني</span></a></div></section>
+</main>
+<footer data-t="foot">أوزون جروب · إدارة مرافق وصيانة وتشغيل</footer>
+<script>
+{
+const T={en:{h1:"Facility management, maintenance & operations — one partner for every facility",lead:"A Saudi facility management, operations and maintenance company since 2018, with professional teams across 15 administrative regions.",vh:"Profile video",vs:"Meet OZONE in a minute",ph:"Company profile",ps:"Swipe to browse the pages",prev:"Previous",next:"Next",ch:"Selected clients",cs:"500+ clients trust us",kh:"Contact us",call:"Call & WhatsApp",mail:"Email",foot:"OZONE GROUP · Facility Management, Maintenance & Operations"}};
+const S={ar:[["+500","عميل"],["+25,000","موقع خدمناه"],["2018","منذ"],["15","منطقة إدارية"]],en:[["500+","Clients"],["25,000+","Sites served"],["2018","Since"],["15","Regions"]]};
+const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);
+const $=i=>document.getElementById(i);
+let pl='ar';
+function pages(l){pl=l;$('pages').innerHTML=Array.from({length:16},(_,i)=>`<img loading="lazy" src="${l}_p${String(i+1).padStart(2,'0')}.jpg" alt="">`).join('');$('t-ar').ariaPressed=l=='ar';$('t-en').ariaPressed=l=='en';$('pages').scrollLeft=0}
+function lang(l){document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=l=='ar'?AR[e.dataset.t]:T.en[e.dataset.t]);$('stats').innerHTML=S[l].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');$('l-ar').ariaPressed=l=='ar';$('l-en').ariaPressed=l=='en';pages(l)}
+$('logos').innerHTML=Array.from({length:24},(_,i)=>`<img loading="lazy" src="c_c${String(i).padStart(2,'0')}.jpg" alt="">`).join('');
+$('l-ar').onclick=()=>lang('ar');$('l-en').onclick=()=>lang('en');$('t-ar').onclick=()=>pages('ar');$('t-en').onclick=()=>pages('en');
+const step=d=>{const p=$('pages');p.scrollBy({left:d*p.firstElementChild.offsetWidth*(document.dir=='rtl'?-1:1),behavior:'smooth'})};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(document.dir=='rtl'?-1:1);if(e.key=='ArrowLeft')step(document.dir=='rtl'?1:-1)});
+lang(new URLSearchParams(location.search).get('lang')=='en'||location.hash=='#en'?'en':'ar');
+}
+</script>
+</body>
+</html>
